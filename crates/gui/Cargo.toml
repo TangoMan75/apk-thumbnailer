@@ -1,0 +1,18 @@
+[package]
+name = "apk-thumbnailer-settings"
+description = "GNOME settings for apk-thumbnailer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "apk-thumbnailer-settings"
+path = "src/main.rs"
+
+[dependencies]
+apk-thumbnailer-core.workspace = true
+gtk = { package = "gtk4", version = "0.9" }
+libadwaita = { version = "0.7", features = ["v1_5"] }

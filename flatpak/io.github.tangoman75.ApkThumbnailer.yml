@@ -1,0 +1,49 @@
+app-id: io.github.tangoman75.ApkThumbnailer
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: apk-thumbnailer-settings
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --filesystem=xdg-config/apk-thumbnailer:create
+  - --filesystem=xdg-data/thumbnailers:create
+  - --filesystem=xdg-cache/thumbnails:create
+
+modules:
+  - name: apk-thumbnailer
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/apk-thumbnailer/cargo
+        CARGO_NET_OFFLINE: "true"
+    build-commands:
+      - cargo build --offline --release -p apk-thumbnailer -p apk-thumbnailer-settings
+      - install -Dm755 target/release/apk-thumbnailer ${FLATPAK_DEST}/bin/apk-thumbnailer
+      - install -Dm755 target/release/apk-thumbnailer-settings ${FLATPAK_DEST}/bin/apk-thumbnailer-settings
+      - install -Dm644 data/apk-bundles.xml ${FLATPAK_DEST}/share/mime/packages/apk-bundles.xml
+      - install -Dm644 data/io.github.tangoman75.ApkThumbnailer.desktop ${FLATPAK_DEST}/share/applications/io.github.tangoman75.ApkThumbnailer.desktop
+      - install -Dm644 data/io.github.tangoman75.ApkThumbnailer.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.tangoman75.ApkThumbnailer.metainfo.xml
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.tangoman75.ApkThumbnailer.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.tangoman75.ApkThumbnailer.svg
+      - |
+        for size in 16 24 32 48 64 128 256 512; do
+          install -Dm644 "data/icons/hicolor/${size}x${size}/apps/io.github.tangoman75.ApkThumbnailer.png" \
+            "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/io.github.tangoman75.ApkThumbnailer.png"
+        done
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - .github
+          - .flatpak-builder
+          - target
+          - build-dir
+          - repo
+          - apk-thumbnailer.flatpak
+      - cargo-sources.json

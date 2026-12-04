@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/local/bin/apk-thumbnailer
+Exec=/usr/local/bin/apk-thumbnailer --max-size 1024 --bundle-max-mib 512 --free-space-margin-mib 512 %i %o %s
+MimeType=application/vnd.android.package-archive;application/x-xapk;application/x-apks;application/x-apkm;

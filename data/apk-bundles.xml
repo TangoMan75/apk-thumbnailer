@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-xapk">
+    <comment>Android XAPK package</comment>
+    <glob pattern="*.xapk" case-sensitive="false"/>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="package-x-generic"/>
+  </mime-type>
+  <mime-type type="application/x-apks">
+    <comment>Android App Bundle set</comment>
+    <glob pattern="*.apks" case-sensitive="false"/>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="package-x-generic"/>
+  </mime-type>
+  <mime-type type="application/x-apkm">
+    <comment>Android APKM package</comment>
+    <glob pattern="*.apkm" case-sensitive="false"/>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="package-x-generic"/>
+  </mime-type>
+</mime-info>

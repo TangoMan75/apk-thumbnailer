@@ -1,0 +1,24 @@
+[package]
+name = "apk-thumbnailer-core"
+description = "APK/XAPK icon extraction and thumbnail rendering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+fs2.workspace = true
+image.workspace = true
+regex.workspace = true
+resvg.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+image = { workspace = true, features = ["png", "jpeg", "webp"] }

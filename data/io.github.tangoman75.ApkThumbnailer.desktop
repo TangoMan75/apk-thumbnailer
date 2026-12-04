@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=APK Thumbnailer
+Comment=Configure thumbnails for APK and Android bundle files
+Exec=apk-thumbnailer-settings
+Icon=io.github.tangoman75.ApkThumbnailer
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=APK;Android;thumbnail;Nautilus;GNOME Files;
+StartupNotify=true

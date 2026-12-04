@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APK Thumbnailer — Real app icons in GNOME Files</title>
+  <meta name="description" content="Render real launcher icons for .apk, .xapk, .apks and .apkm files as Nautilus thumbnails. Native Rust, adaptive icons, no Python runtime.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://tangoman75.github.io/apk-thumbnailer/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="APK Thumbnailer — Real app icons in GNOME Files">
+  <meta property="og:description" content="Launcher icons for Android packages, rendered natively in Rust as the thumbnails Nautilus asks for.">
+  <meta property="og:url" content="https://tangoman75.github.io/apk-thumbnailer/">
+  <meta property="og:image" content="https://tangoman75.github.io/apk-thumbnailer/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="APK Thumbnailer — Real app icons in GNOME Files">
+  <meta name="twitter:description" content="Launcher icons for Android packages, rendered natively in Rust as the thumbnails Nautilus asks for.">
+  <meta name="twitter:image" content="https://tangoman75.github.io/apk-thumbnailer/assets/og.png">
+
+  <link rel="preload" as="image" href="assets/screenshot-nautilus.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('load', () => {
+      window.setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach((element) => {
+          element.classList.add('is-visible');
+        });
+      }, 1400);
+    });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="APK Thumbnailer home">
+        <img src="assets/logo.svg" width="38" height="38" alt="">
+        <span>APK Thumbnailer</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#usage">Usage</a>
+      </nav>
+      <a class="button ghost header-github" href="https://github.com/TangoMan75/apk-thumbnailer">
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav aria-label="Mobile">
+          <a href="#features">Features</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#install">Install</a>
+          <a href="#usage">Usage</a>
+          <a class="button secondary" href="https://github.com/TangoMan75/apk-thumbnailer">GitHub repository</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> GNOME Files thumbnailer</p>
+          <h1>Real app icons <em>in GNOME Files.</em></h1>
+          <p class="lead">
+            APK Thumbnailer reads <code>.apk</code>, <code>.xapk</code>, <code>.apks</code> and <code>.apkm</code>
+            packages and renders the actual launcher icon — adaptive layers, vectors and all — as the
+            thumbnail Nautilus asks for.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#install">
+              Install APK Thumbnailer
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+            </a>
+            <a class="button secondary" href="https://github.com/TangoMan75/apk-thumbnailer">View source</a>
+          </div>
+          <ul class="proof">
+            <li><strong>4</strong> package formats</li>
+            <li><strong>Native</strong> Rust renderer</li>
+            <li><strong>MIT</strong> licensed</li>
+          </ul>
+        </div>
+
+        <figure class="hero-shot reveal">
+          <a class="shot" href="assets/screenshot-nautilus.png" data-lightbox data-caption="Nautilus 50.2 on GNOME 50 showing seven demo APKs with real launcher icons at 256 px.">
+            <img src="assets/screenshot-nautilus.png" width="1130" height="560"
+                 alt="Nautilus window showing the Apps folder with seven Android package files, each with a different rendered launcher icon."
+                 fetchpriority="high">
+          </a>
+          <figcaption>Nautilus 50.2 · seven demo packages · 256 px thumbnails</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <p>Not another generic archive icon.</p>
+        <div class="format-list" aria-label="Supported package formats">
+          <code>.apk</code>
+          <code>.xapk</code>
+          <code>.apks</code>
+          <code>.apkm</code>
+        </div>
+      </div>
+    </div>
+
+    <section id="features" class="section features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Why it works</p>
+          <h2>One icon pipeline, from ZIP to PNG.</h2>
+          <p>No Python, no Pillow, no external resvg binary at runtime. Parsing, rasterisation and PNG output are linked into the thumbnailer; <code>aapt2</code> is the only external helper.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg>
+            </div>
+            <h3>Adaptive icons</h3>
+            <p>Background and foreground layers are resolved through <code>aapt2 dump resources</code>, then composited the way Android draws them.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 4l11 16H4Z"/><path d="M8 13h7"/></svg>
+            </div>
+            <h3>Vectors, not screenshots</h3>
+            <p>Paths, groups, transforms, clip paths and ARGB colours become SVG, then rasterise through the linked <code>resvg</code> crate.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
+            </div>
+            <h3>Layer lists and selectors</h3>
+            <p><code>&lt;layer-list&gt;</code>, <code>&lt;bitmap&gt;</code>, <code>&lt;inset&gt;</code>, <code>&lt;selector&gt;</code> and <code>&lt;animated-vector&gt;</code> references are followed.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+            </div>
+            <h3>Bundles, handled</h3>
+            <p>XAPK, APKS and APKM are read as ZIP archives. The base APK comes from <code>manifest.json</code>, <code>info.json</code> or the <code>splits/</code> layout.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.5 7.5 9 4.4-1.5 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Bounded by design</h3>
+            <p>Archive members are size-checked, <code>aapt2</code> runs with a 30-second timeout, and its output is capped at 64 MiB.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>
+            </div>
+            <h3>A native settings app</h3>
+            <p>GTK4 and libadwaita expose bundle handling, size limits, free-space margin and debug logging. Changes apply immediately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" class="section screens">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Screenshots</p>
+          <h2>The output is the product.</h2>
+          <p>Captured from the real binaries on GNOME 50. The packages in these shots are demo APKs built for this page, not mockups or stand-in artwork.</p>
+        </div>
+
+        <article class="showcase reveal">
+          <div class="showcase-copy">
+            <p class="kicker">Settings · GTK4 / libadwaita</p>
+            <h3>Change it. It applies now.</h3>
+            <p>Turn bundles on or off, clamp the thumbnail size, cap the extracted base APK, require free space, and enable debug logging. The app saves to <code>config.toml</code> and rewrites the sandbox-safe <code>Exec=</code> line as you change a value.</p>
+            <div class="command-line">
+              <code>apk-thumbnailer-settings</code>
+              <button class="copy" type="button" data-copy="apk-thumbnailer-settings">Copy</button>
+            </div>
+          </div>
+          <figure class="showcase-media settings">
+            <a href="assets/screenshot-settings.png" data-lightbox data-caption="APK Thumbnailer settings window on GNOME 50: thumbnails, size limits, debug logging and maintenance actions.">
+              <img src="assets/screenshot-settings.png" width="720" height="780" loading="lazy"
+                   alt="APK Thumbnailer settings window with switches for bundles and debug logging, spin rows for thumbnail size and limits, and buttons to clear the cache, restart Nautilus and reset defaults.">
+            </a>
+          </figure>
+        </article>
+
+        <article class="showcase wide reveal">
+          <div class="showcase-copy">
+            <p class="kicker">CLI · one call</p>
+            <h3>From bundle to PNG in one line.</h3>
+            <p>Nautilus invokes <code>apk-thumbnailer input output size</code>; manual runs take the same positional arguments. This capture processes a demo XAPK and verifies the 512 px PNG the tool wrote.</p>
+            <div class="command-line">
+              <code>apk-thumbnailer tide.xapk out/tide.png 512 &amp;&amp; file out/tide.png</code>
+              <button class="copy" type="button" data-copy="apk-thumbnailer tide.xapk out/tide.png 512 &amp;&amp; file out/tide.png">Copy</button>
+            </div>
+          </div>
+          <figure class="showcase-media">
+            <a href="assets/screenshot-cli.png" data-lightbox data-caption="Terminal capture: the release binary converts a demo XAPK to a 512 × 512 PNG, verified with file(1).">
+              <img src="assets/screenshot-cli.png" width="1845" height="240" loading="lazy"
+                   alt="Terminal card showing apk-thumbnailer converting tide.xapk to out/tide.png at 512 pixels, followed by file output reporting a 512 by 512 PNG.">
+            </a>
+          </figure>
+        </article>
+
+        <article class="showcase reverse reveal">
+          <div class="showcase-copy">
+            <p class="kicker">Rendered output · six packages</p>
+            <h3>Rendered, not scraped.</h3>
+            <p>These six icons were produced by the release binary from demo APKs. Four use adaptive XML layers with vector foregrounds; two use legacy raster mipmaps. No icon-theme fallback and no hand-placed thumbnails.</p>
+            <div class="command-line">
+              <code>apk-thumbnailer app.apk icon.png 512</code>
+              <button class="copy" type="button" data-copy="apk-thumbnailer app.apk icon.png 512">Copy</button>
+            </div>
+          </div>
+          <figure class="showcase-media">
+            <a href="assets/icons.png" data-lightbox data-caption="Six launcher icons rendered by apk-thumbnailer from demo APKs: Aurora Notes, Pocket Atlas, Lumen Camera, Tide Music, Ember Reader and Fern Weather.">
+              <img src="assets/icons.png" width="1200" height="800" loading="lazy"
+                   alt="Grid of six colorful launcher icons rendered from demo Android packages: notes, map pin, camera, music note, open book and sun.">
+            </a>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section install">
+      <div class="wrap install-grid">
+        <div class="install-copy reveal">
+          <p class="kicker">Install</p>
+          <h2>Clone, install, refresh.</h2>
+          <p>Install <code>aapt2</code> and the GTK development files, then run the installer. It builds release binaries and puts the thumbnailer under <code>/usr/local/bin</code> so the Nautilus sandbox can execute it. The installer asks for your password once, for the <code>sudo install</code> step.</p>
+
+          <ol class="steps">
+            <li>
+              <span aria-hidden="true">1</span>
+              <div>
+                <strong>System prerequisites</strong>
+                <pre><code>sudo apt install aapt libgtk-4-dev libadwaita-1-dev</code></pre>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">2</span>
+              <div>
+                <strong>Clone and install</strong>
+                <pre><code>git clone https://github.com/TangoMan75/apk-thumbnailer.git
+cd apk-thumbnailer
+./install.sh</code></pre>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">3</span>
+              <div>
+                <strong>Refresh Files</strong>
+                <p>Reopen the folder or press <kbd>Ctrl</kbd> + <kbd>R</kbd>. Thumbnails start about three seconds after a file changes.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note">Only want the thumbnailer? Run <code>./install.sh --no-gui</code> and skip the GTK dependency.</p>
+        </div>
+
+        <aside class="install-card reveal" aria-label="Requirements and alternative installation">
+          <p class="card-label">Requirements</p>
+          <ul>
+            <li><code>aapt2</code> under <code>/usr</code>, from the Ubuntu <code>aapt</code> package</li>
+            <li>Rust 1.82 or newer to build the workspace</li>
+            <li>GTK4 and libadwaita development files for the settings app</li>
+            <li>GNOME Files (Nautilus) for the thumbnail integration</li>
+          </ul>
+          <p class="card-label">Also available</p>
+          <p>Build manually with <code>cargo build --release</code>, run the test suite with <code>make test</code>, or build the included Flatpak manifest.</p>
+          <a class="text-link" href="https://github.com/TangoMan75/apk-thumbnailer/blob/main/flatpak/io.github.tangoman75.ApkThumbnailer.yml">
+            Flatpak manifest
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="usage" class="section usage">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Usage</p>
+          <h2>The whole CLI is one call.</h2>
+          <p>Nautilus calls <code>apk-thumbnailer input output size</code>. Use the same form for manual renders, or point it at an alternate config file.</p>
+        </div>
+
+        <div class="usage-grid">
+          <div class="code-card reveal">
+            <div class="code-head">
+              <span>Manual render</span>
+              <button class="copy" type="button" data-copy="apk-thumbnailer app.apk icon.png 512&#10;apk-thumbnailer --debug app.xapk icon.png 512&#10;apk-thumbnailer --no-bundles app.apk icon.png 256">Copy</button>
+            </div>
+            <pre><code>apk-thumbnailer app.apk icon.png 512
+apk-thumbnailer --debug app.xapk icon.png 512
+apk-thumbnailer --no-bundles app.apk icon.png 256</code></pre>
+          </div>
+
+          <div class="code-card reveal">
+            <div class="code-head">
+              <span>config.toml</span>
+              <button class="copy" type="button" data-copy="bundles = true&#10;max_thumbnail_size = 1024&#10;bundle_max_mib = 512&#10;free_space_margin_mib = 512&#10;debug = false">Copy</button>
+            </div>
+            <pre><code>bundles = true
+max_thumbnail_size = 1024
+bundle_max_mib = 512
+free_space_margin_mib = 512
+debug = false</code></pre>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">Command-line options</caption>
+            <thead>
+              <tr><th scope="col">Flag</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--max-size PX</code></td><td>Clamp the requested thumbnail size to 16–1024 px.</td></tr>
+              <tr><td><code>--bundle-max-mib MIB</code></td><td>Refuse bundle base APKs larger than this limit. Default 512 MiB.</td></tr>
+              <tr><td><code>--free-space-margin-mib MIB</code></td><td>Require this much free space before extracting a base APK. Default 512 MiB.</td></tr>
+              <tr><td><code>--no-bundles</code></td><td>Skip XAPK, APKS and APKM files; standalone APKs still work.</td></tr>
+              <tr><td><code>--debug</code></td><td>Print commands and diagnostics to stderr. Also available as <code>APK_THUMBNAILER_DEBUG=1</code>.</td></tr>
+              <tr><td><code>--config FILE</code></td><td>Use an alternate TOML config file instead of the default.</td></tr>
+              <tr><td><code>--aapt2 FILE</code></td><td>Override the <code>aapt2</code> executable.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="limits reveal">
+          <h3>Known limits</h3>
+          <ul>
+            <li>Encrypted <code>.apkm</code> files cannot be read.</li>
+            <li>Gradient vector fills use their start colour, and monochrome themed layers are ignored.</li>
+            <li>Bundle base APKs are capped at 512 MiB and require a 512 MiB free-space margin; standalone APKs are read in place.</li>
+            <li>Flatpak can ship the settings app and CLI, but host thumbnails still need the host installation.</li>
+            <li>Other file managers that follow the freedesktop thumbnailer spec may work, but GNOME Files is the tested target.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" width="30" height="30" alt="">
+        <span>APK Thumbnailer</span>
+      </div>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/TangoMan75/apk-thumbnailer">Repository</a>
+        <a href="https://github.com/TangoMan75/apk-thumbnailer/issues">Issues</a>
+        <a href="https://github.com/TangoMan75/apk-thumbnailer/releases">Releases</a>
+        <a href="https://github.com/TangoMan75/apk-thumbnailer/blob/main/LICENSE">MIT license</a>
+      </nav>
+      <p class="copyright">MIT © 2026 TangoMan75 · Captured on GNOME 50 with Nautilus 50.2 · Demo APKs built with the Android SDK.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <figure>
+      <button class="lightbox-image-button" type="button" aria-label="Show full-size image" aria-pressed="false">
+        <img alt="">
+      </button>
+      <figcaption>
+        <span id="lightbox-caption"></span>
+        <span class="lightbox-hint">Select the image to toggle full size.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

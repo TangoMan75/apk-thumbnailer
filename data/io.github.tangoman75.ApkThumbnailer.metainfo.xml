@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tangoman75.ApkThumbnailer</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>APK Thumbnailer</name>
+  <summary>Thumbnails for Android packages in GNOME Files</summary>
+  <description>
+    <p>
+      APK Thumbnailer shows the launcher icon of Android packages as their
+      thumbnail in GNOME Files. It supports standalone APKs and XAPK, APKS and
+      APKM bundles.
+    </p>
+    <p>
+      The settings window controls bundle handling, the maximum thumbnail size,
+      the base-APK size limit and debug logging. Adaptive icons, vector
+      drawables, layer lists and inset bitmaps are rendered natively in Rust.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.tangoman75.ApkThumbnailer.desktop</launchable>
+  <url type="homepage">https://github.com/TangoMan75/apk-thumbnailer</url>
+  <developer id="io.github.tangoman75">
+    <name>TangoMan75</name>
+  </developer>
+  <provides>
+    <binary>apk-thumbnailer</binary>
+    <binary>apk-thumbnailer-settings</binary>
+  </provides>
+  <categories>
+    <category>Settings</category>
+    <category>DesktopSettings</category>
+  </categories>
+  <keywords>
+    <keyword>APK</keyword>
+    <keyword>Android</keyword>
+    <keyword>thumbnail</keyword>
+    <keyword>Nautilus</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-03">
+      <description>
+        <p>Rust rewrite with native icon rendering, settings app and Flatpak packaging.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

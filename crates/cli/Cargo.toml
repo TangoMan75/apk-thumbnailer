@@ -1,0 +1,20 @@
+[package]
+name = "apk-thumbnailer"
+description = "GNOME/Nautilus thumbnailer for Android packages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "apk-thumbnailer"
+path = "src/main.rs"
+
+[dependencies]
+apk-thumbnailer-core.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

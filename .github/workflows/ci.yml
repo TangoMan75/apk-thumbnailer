@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Format, lint and test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install data validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils appstream
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (core + CLI)
+        run: cargo clippy --locked -p apk-thumbnailer-core -p apk-thumbnailer --all-targets -- -D warnings
+      - name: Unit and integration tests
+        run: cargo test --locked -p apk-thumbnailer-core -p apk-thumbnailer
+      - name: Release build (core + CLI)
+        run: cargo build --locked --release -p apk-thumbnailer
+      - name: Validate desktop file
+        run: desktop-file-validate data/io.github.tangoman75.ApkThumbnailer.desktop
+      - name: Validate AppStream metadata
+        run: appstreamcli validate --no-net data/io.github.tangoman75.ApkThumbnailer.metainfo.xml
+
+  gui:
+    name: Build settings app
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GTK and libadwaita
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+      - name: Clippy (settings app)
+        run: cargo clippy --locked -p apk-thumbnailer-settings --all-targets -- -D warnings
+      - name: Build settings app
+        run: cargo build --locked --release -p apk-thumbnailer-settings
+
+  flatpak:
+    name: Flatpak bundle
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - name: Build Flatpak
+        run: |
+          set -eux
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak-builder --user --repo=repo --force-clean --disable-rofiles-fuse \
+            --install-deps-from=flathub build-dir \
+            flatpak/io.github.tangoman75.ApkThumbnailer.yml
+          flatpak build-bundle repo apk-thumbnailer.flatpak \
+            io.github.tangoman75.ApkThumbnailer master
+      - name: Upload Flatpak bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-thumbnailer-flatpak
+          path: apk-thumbnailer.flatpak
